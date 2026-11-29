@@ -1,4 +1,4 @@
-# Jarvis e agentes de IA — execução local e na nuvem
+# IA-REMOTA — Jarvis e agentes de IA
 
 Projeto para reunir agentes e habilidades de IA em uma arquitetura que separa modelos, interfaces e perfis especializados. Inclui uma instalação local para Windows e uma versão web independente para Cloudflare Workers.
 
