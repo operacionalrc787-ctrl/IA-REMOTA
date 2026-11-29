@@ -30,9 +30,3 @@ jobs:
           workingDirectory: cloudflare-jarvis
           wranglerVersion: "4"
           command: deploy
-          secrets: |
-            APP_PASSWORD
-            COOKIE_SECRET
-        env:
-          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
-          COOKIE_SECRET: ${{ secrets.COOKIE_SECRET }}
