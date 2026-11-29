@@ -1,0 +1,5 @@
+# Copie para .dev.vars no desenvolvimento. Nunca publique valores reais.
+APP_PASSWORD=troque-por-uma-senha-forte
+COOKIE_SECRET=troque-por-um-segredo-aleatorio-longo
+WEB_SEARCH_ENABLED=false
+WEB_SEARCH_PROVIDER=exa

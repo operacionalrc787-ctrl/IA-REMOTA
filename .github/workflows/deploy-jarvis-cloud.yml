@@ -1,0 +1,38 @@
+name: Publicar Jarvis na Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare-jarvis/**"
+      - ".github/workflows/deploy-jarvis-cloud.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jarvis-cloud-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Implantar Worker e interface web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v6
+      - name: Implantar na Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare-jarvis
+          wranglerVersion: "4"
+          command: deploy
+          secrets: |
+            APP_PASSWORD
+            COOKIE_SECRET
+        env:
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          COOKIE_SECRET: ${{ secrets.COOKIE_SECRET }}

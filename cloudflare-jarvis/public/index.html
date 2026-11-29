@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="description" content="Jarvis: assistente de IA em português brasileiro, hospedado na nuvem.">
+  <title>Jarvis — Assistente IA</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="app" class="shell">
+    <section id="login-view" class="login-card" hidden>
+      <div class="brand-mark" aria-hidden="true">J</div>
+      <p class="eyebrow">ASSISTENTE PESSOAL</p>
+      <h1>Jarvis</h1>
+      <p class="muted">Entre para iniciar uma conversa privada.</p>
+      <form id="login-form">
+        <label for="password">Senha de acesso</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" autofocus>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="chat-view" class="chat-layout" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark small" aria-hidden="true">J</div>
+          <div><strong>Jarvis</strong><span>Português brasileiro</span></div>
+        </div>
+        <div class="top-actions">
+          <span id="service-status" class="status"><i></i> Nuvem</span>
+          <button id="logout-button" class="quiet" type="button">Sair</button>
+        </div>
+      </header>
+
+      <section class="conversation" aria-live="polite">
+        <div id="welcome" class="welcome">
+          <p class="eyebrow">SEU ASSISTENTE NA NUVEM</p>
+          <h1>Olá. Como posso ajudar?</h1>
+          <p>Descreva sua tarefa. O Jarvis escolhe automaticamente o agente adequado.</p>
+          <div class="chips">
+            <button type="button" data-prompt="Pesquise as principais notícias de inteligência artificial de hoje e cite as fontes.">Pesquisar na web</button>
+            <button type="button" data-prompt="Ajude-me a planejar uma casa em um terreno de 20 por 10 metros.">Planejar um projeto</button>
+            <button type="button" data-prompt="Revise este código e explique como corrigir os problemas: ">Analisar código</button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="prompt">Mensagem para o Jarvis</label>
+        <textarea id="prompt" rows="1" maxlength="6000" placeholder="Escreva sua mensagem..." required></textarea>
+        <div class="composer-footer">
+          <span id="route-status" class="route-status">Seleção automática de agente</span>
+          <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensagem"><span>Enviar</span><b aria-hidden="true">↑</b></button>
+        </div>
+      </form>
+      <p class="privacy-note">A conversa é enviada à Cloudflare Workers AI e fica apenas nesta sessão do navegador.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
