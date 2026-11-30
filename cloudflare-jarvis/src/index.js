@@ -169,7 +169,7 @@ async function handleChat(request, env) {
     try {
       const response = await env.AI.websearch({
         gatewayId: "default",
-        provider: env.WEB_SEARCH_PROVIDER || "exa",
+        provider: env.WEB_SEARCH_PROVIDER || "ceramic",
         query: last.slice(0, 1024),
         limit: 5,
       });

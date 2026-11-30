@@ -39,9 +39,9 @@ Gere APP_PASSWORD separadamente, usando uma senha longa e exclusiva. Não a reut
 
 ## Ativar pesquisa web
 
-A seleção do agente e do modelo funciona automaticamente. O app inicia com WEB_SEARCH_ENABLED=false para evitar cobranças inesperadas de pesquisa. A inferência de texto usa o limite de uso Workers AI definido pela Cloudflare para a conta.
+A seleção do agente e do modelo funciona automaticamente. O app fica com WEB_SEARCH_ENABLED=false até haver créditos ou uma chave própria configurada no AI Gateway. A inferência de texto usa o limite de uso Workers AI definido pela Cloudflare para a conta.
 
-A pesquisa ao vivo usa a Cloudflare Web Search API através do AI Gateway e de um provedor como Exa. Ela exige créditos no AI Gateway ou uma chave de provedor adicionada à conta e pode ter custo. Para habilitar, primeiro configure o gateway/provedor e confirme os limites de cobrança no painel Cloudflare; depois mude WEB_SEARCH_ENABLED para true no arquivo wrangler.jsonc e faça um novo deploy. Pesquisa desativada não deve ser apresentada ao usuário como pesquisa feita: a interface avisa quando não há fontes web.
+A pesquisa ao vivo usa a Cloudflare Web Search API através do gateway `default`. O provedor Ceramic está selecionado por ter custo menor: US$ 0,25 por 1.000 buscas pelo faturamento unificado do AI Gateway. A conta precisa ter créditos carregados ou uma chave de provedor configurada. Para habilitar, confirme que há saldo ou uma chave válida e então mude WEB_SEARCH_ENABLED para true no arquivo wrangler.jsonc e faça um novo deploy. Pesquisa desativada não deve ser apresentada ao usuário como pesquisa feita: a interface avisa quando não há fontes web.
 
 ## Modelos automáticos
 
